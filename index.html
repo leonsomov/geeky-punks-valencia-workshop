@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exploring Sound Synthesis Fundamentals | Geeky Punks Valencia</title>
+    <meta
+      name="description"
+      content="Single-page workshop landing page for Geeky Punks in Valencia: Exploring Sound Synthesis Fundamentals."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Exploring Sound Synthesis Fundamentals | Geeky Punks Valencia"
+    />
+    <meta
+      property="og:description"
+      content="A hands on creative workshop with Geeky Punks. Learn synthesis fundamentals in Valencia."
+    />
+    <meta property="og:url" content="https://example.com/geeky-punks-valencia" />
+    <meta property="og:image" content="https://example.com/og-image.png" />
+    <meta property="og:locale" content="en_US" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230f7a68'/%3E%3Cpath d='M18 36c7-12 21-12 28 0' stroke='%23fff' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='24' cy='24' r='4' fill='%23fff'/%3E%3Ccircle cx='40' cy='24' r='4' fill='%23fff'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="brand-lockup">
+        <svg
+          class="brand-logo"
+          viewBox="0 0 1000 1000"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path
+            d="M453.4,497l-113.9-25.1c-7.7-1.7-15.7.2-21.8,5.1-6.2,4.9-9.7,12.3-9.7,20.2v89.1l11.1-2.7v-67.5h41.1c2-.2,3.9.6,5.2,2.1,1.3,1.6,1.7,3.6,1.2,5.5l-5.2,18.5c-1.9,6.7.3,13.6,5.8,18,3.2,2.5,6.9,3.8,10.7,3.8s5.3-.6,7.8-1.9l39.3-16.3c2.8-1.2,4.2-4.4,3-7.2-1.2-2.8-4.4-4.2-7.2-3l-39.5,16.4-.5.2c-3.3,1.7-5.9,0-6.6-.6s-3-2.8-2-6.4l5.2-18.5c1.5-5.5.3-11.3-3.4-15.6-3.6-4.3-9-6.5-14.5-6.1h-40.3v-7.8c0-4.5,2-8.7,5.5-11.6,3.5-2.8,8.1-3.9,12.5-2.9l113.9,25.1c4.8,1.1,9.4,3.4,13,6.7l29.6,26.6,13.1-3.2-35.3-31.7c-5.1-4.6-11.4-7.8-18.1-9.3Z"
+          />
+          <path
+            d="M744.1,293.5c7.1-5.8,8.1-16.3,2.3-23.4-5.7-6.9-15.9-8-22.9-2.6-11.9-11.8-27.4-18.9-44.4-18.9s-10.2.7-15,2h0c0-.1-18.1,5-18.1,5-9.9-14.5-21.4-27.7-34.3-39.1-32.3-28.4-71.2-43.9-113.8-45.7,7.2-18.5,22.5-27.4,35.7-29.6,5.9,4.3,13.1,6.8,20.7,6.8s6-.4,9.1-1.2l106.9-28.5-5.1-19.1,67.5-18c8.4-2.2,13.5-10.9,11.2-19.4-1.1-4.1-3.7-7.5-7.4-9.6-3.7-2.1-7.9-2.7-12-1.6l-67.5,18-4.9-18.3-106.9,28.5c-9.1,2.4-16.7,8.2-21.4,16.4-.2.3-.3.5-.4.8-24.9,1.2-68.7,25.4-76.2,78.8-59.5,11.5-109,45.2-143.5,98.3-33.4,51.4-51.7,120-51.7,193.2v133.7l11.1-2.7v-131c0-178.3,95.1-260.8,183.1-280,0,1.6-.1,3.1-.1,4.7v25.2c0,7.6,8.4,15.4,24.4,15.4s23.4-8,23.4-15.4v-22c0-4.5.4-8.6,1.1-12.4,41.1,1.3,78.5,15.8,109.5,43,11.3,10,21.5,21.5,30.3,33.9l-43.3,12.2c-13.6,3.7-25.4,11.9-34.3,23-9.3-5.2-19.7-8.2-30.7-8.2s-10.5.8-15.5,2.1h0c0-.1-74.5,20.8-74.5,20.8-31.3,8.5-53.2,40.1-53.2,76.8s31.1,79,69.2,79,13.3-1.4,20.5-3.5l66.6-17.5c16-3.5,30.1-13.2,40.2-26.9,8.4,4.3,17.6,6.7,27.4,6.7s13-1.4,20-3.4l46.6-12.3v90l11.1-2.7v-90.3l7.2-1.9c31.5-6.8,55.3-38.4,55.3-76.3s-2-21.2-5.5-30.7l2.5-2.1ZM547.8,89.5l96.1-25.7,12.4,46.5-96.1,25.7c-12.8,3.4-26-4.2-29.5-17.1-3.4-12.8,4.2-26,17.1-29.5ZM482.5,216.2c0,.9-2.9,4.3-12.3,4.3s-13-3.3-13.3-4.3v-25.2c0-57.2,41.4-79.6,62.3-83.4-.7,4.7-.5,9.5.8,14.2,1,3.7,2.5,7,4.5,10.1-20.5,6.1-42.1,24.7-42.1,62.3v22ZM606.9,412c-7.6,0-14.9-1.8-21.5-5,6.6-12.2,10.5-26.4,10.5-41.8s-2.1-22-5.8-31.7l2.6-2.1c7.1-5.8,8.1-16.3,2.3-23.4-5.7-7-15.9-8-23-2.6-1.9-1.9-3.8-3.6-5.8-5.2,7.4-8.9,16.9-15.5,28-18.5l36.8-10.4c-12.4,14.1-20.1,33.5-20.1,55,0,34.4,19.7,63.5,46.8,73.7l-33.8,8.9c-6.4,1.9-11.4,3-17,3ZM452.2,453.2c-32.1,0-58.2-30.5-58.2-67.9s18.5-58.9,45-66.1l38.3-10.8c-12.9,14.4-20.9,34.5-20.9,56.7,0,35.4,20.3,65.4,48.4,75.7l-35.1,9.2c-6.5,1.9-11.7,3.1-17.5,3.1ZM519.3,348.6c-.7.6-1.4,1.3-2,2-5.2,6-5.6,15.1-.3,21.5,1.5,1.8,3.4,3.2,5.4,4.2,2.3,1.2,4.9,1.8,7.5,1.8,3.7,0,7.5-1.2,10.6-3.8l7.5-6.1,33.1-27.2c2.4,7.5,3.9,15.7,3.9,24.2,0,15.3-4.4,29.4-11.7,40.8-9.3,14.6-23.4,24.7-39.6,27.1-2.4.4-4.9.6-7.4.6-32.3,0-58.6-30.7-58.6-68.4s16.8-55.7,39.9-64.8c5.9-2.3,12.2-3.6,18.7-3.6,10.6,0,20.6,3.4,29.2,9.2,2.8,1.9,5.5,4,8,6.4l-16,13.2-28.1,23.1ZM736,326.3c0,33.9-21.8,61.9-49.8,66-2.4.3-4.7.6-7.2.6-31.4,0-57-29.9-57-66.6s16.3-54.1,38.8-63c5.7-2.3,11.8-3.5,18.2-3.5,13.6,0,26,5.6,35.8,14.8l-42.8,35.2c-.7.5-1.2,1.2-1.7,1.8-5.4,6-5.8,15.2-.5,21.7,1.6,1.9,3.5,3.4,5.7,4.4,2.3,1.1,4.7,1.7,7.2,1.7,3.7,0,7.5-1.2,10.6-3.8l39.2-32.3c2.3,7.2,3.6,15,3.6,23.1Z"
+          />
+        </svg>
+        <div class="brand-group">
+          <p class="brand">Geeky Punks</p>
+          <p class="brand-sub">The Sound of Everything</p>
+        </div>
+      </div>
+      <nav class="language-toggle" aria-label="Language switcher">
+        <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" class="lang-btn" data-lang="lt" aria-pressed="false">LT</button>
+        <button type="button" class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <article class="lang-panel" data-lang="en" lang="en">
+        <section class="hero section-card">
+          <p class="eyebrow">London Workshop</p>
+          <h1>Exploring Sound Synthesis Fundamentals</h1>
+          <p class="subtitle">A hands on creative workshop with Geeky Punks</p>
+          <p class="hero-meta" aria-label="Workshop summary">Date: TBA · Location: London · Price: TBA</p>
+          <a class="cta-button" href="register.html?lang=en">Reserve a spot</a>
+        </section>
+
+        <section class="section-card" aria-labelledby="how-it-works-en">
+          <h2 id="how-it-works-en">How it works</h2>
+          <p>The workshop is split into two practical parts:</p>
+          <ul>
+            <li>
+              <strong>Part 1:</strong> Build synthesis foundations through listening and patch examples
+              (oscillators, filters, envelopes, and signal flow).
+            </li>
+            <li>
+              <strong>Part 2:</strong> Apply the concepts in guided sound design sessions and shape your own
+              textures, leads, and basses.
+            </li>
+          </ul>
+        </section>
+
+        <section class="section-card" aria-labelledby="outcomes-en">
+          <h2 id="outcomes-en">What you leave with</h2>
+          <ul>
+            <li>A practical understanding of core sound synthesis concepts.</li>
+            <li>A repeatable workflow for creating sounds from scratch.</li>
+            <li>Creative confidence to keep exploring with your own setup.</li>
+          </ul>
+        </section>
+
+        <section class="section-card" aria-labelledby="about-en">
+          <h2 id="about-en">About Geeky Punks</h2>
+          <p>
+            Geeky Punks is a creative education platform focused on music technology, synthesis, and
+            modern sound practices.
+          </p>
+          <p>What we teach:</p>
+          <ul>
+            <li>Sound synthesis and patch design.</li>
+            <li>Creative workflow for hardware and software instruments.</li>
+            <li>Hands on techniques for original sonic identity.</li>
+          </ul>
+        </section>
+
+        <section class="section-card" aria-labelledby="book-en">
+          <h2 id="book-en">Also in the works</h2>
+          <p>
+            Book in progress: <em>Exploring Sound Synthesis Fundamentals</em>.
+          </p>
+        </section>
+
+        <section class="section-card" aria-labelledby="support-en">
+          <h2 id="support-en">Supported by Erica Synths</h2>
+          <p>
+            This workshop is supported by
+            <a href="https://www.ericasynths.lv/" target="_blank" rel="noopener">Erica Synths</a>.
+          </p>
+        </section>
+
+        <section class="section-card" aria-labelledby="details-en">
+          <h2 id="details-en">London workshop details</h2>
+          <dl class="details-grid">
+            <div>
+              <dt>Date</dt>
+              <dd>TBA</dd>
+            </div>
+            <div>
+              <dt>Time</dt>
+              <dd>TBA</dd>
+            </div>
+            <div>
+              <dt>Location</dt>
+              <dd>TBA</dd>
+            </div>
+            <div>
+              <dt>Tickets</dt>
+              <dd>TBA</dd>
+            </div>
+            <div>
+              <dt>Price</dt>
+              <dd>TBA</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="section-card" aria-labelledby="facilitators-en">
+          <h2 id="facilitators-en">Lead facilitators</h2>
+          <ul class="facilitators">
+            <li>Daniel</li>
+          </ul>
+          <a class="cta-button" href="register.html?lang=en">Reserve a spot</a>
+        </section>
+      </article>
+
+      <article class="lang-panel" data-lang="lt" lang="lt" hidden>
+        <section class="hero section-card">
+          <p class="eyebrow">Vilniaus dirbtuvės</p>
+          <h1>Garso sintezės pagrindų tyrinėjimas</h1>
+          <p class="subtitle">Praktinės kūrybinės dirbtuvės su Geeky Punks</p>
+          <p class="hero-meta" aria-label="Dirbtuvių santrauka">Data: TBA · Vieta: Vilnius · Kaina: TBA</p>
+          <a class="cta-button" href="register.html?lang=lt">Rezervuoti vietą</a>
+        </section>
+
+        <section class="section-card" aria-labelledby="how-it-works-lt">
+          <h2 id="how-it-works-lt">Kaip vyksta dirbtuvės</h2>
+          <p>Dirbtuvės suskirstytos į dvi praktines dalis:</p>
+          <ul>
+            <li>
+              <strong>1 dalis:</strong> Garso sintezės pagrindai per klausymo ir patch pavyzdžius
+              (osciliatoriai, filtrai, apgaubtys ir signalų kelias).
+            </li>
+            <li>
+              <strong>2 dalis:</strong> Sąvokų pritaikymas praktikoje kuriant savo tekstūras, lead ir bass garsus.
+            </li>
+          </ul>
+        </section>
+
+        <section class="section-card" aria-labelledby="outcomes-lt">
+          <h2 id="outcomes-lt">Ką išsinešite</h2>
+          <ul>
+            <li>Praktinį pagrindinių garso sintezės principų supratimą.</li>
+            <li>Aiškų procesą, kaip kurti garsus nuo nulio.</li>
+            <li>Daugiau kūrybinio pasitikėjimo dirbant su savo įranga.</li>
+          </ul>
+        </section>
+
+        <section class="section-card" aria-labelledby="about-lt">
+          <h2 id="about-lt">Apie Geeky Punks</h2>
+          <p>
+            Geeky Punks yra kūrybinio mokymosi platforma, orientuota į muzikos technologijas, sintezę ir
+            šiuolaikines garso praktikas.
+          </p>
+          <p>Ko mokome:</p>
+          <ul>
+            <li>Garso sintezės ir patch kūrimo.</li>
+            <li>Kūrybinio darbo eigos su hardware ir software instrumentais.</li>
+            <li>Praktinių metodų, padedančių kurti savitą skambesį.</li>
+          </ul>
+        </section>
+
+        <section class="section-card" aria-labelledby="book-lt">
+          <h2 id="book-lt">Taip pat ruošiama</h2>
+          <p>
+            Rengiama knyga: <em>Exploring Sound Synthesis Fundamentals</em>.
+          </p>
+        </section>
+
+        <section class="section-card" aria-labelledby="support-lt">
+          <h2 id="support-lt">Palaiko Erica Synths</h2>
+          <p>
+            Šias dirbtuves palaiko
+            <a href="https://www.ericasynths.lv/" target="_blank" rel="noopener">Erica Synths</a>.
+          </p>
+        </section>
+
+        <section class="section-card" aria-labelledby="details-lt">
+          <h2 id="details-lt">Vilniaus dirbtuvių informacija</h2>
+          <dl class="details-grid">
+            <div>
+              <dt>Data</dt>
+              <dd>TBA</dd>
+            </div>
+            <div>
+              <dt>Laikas</dt>
+              <dd>TBA</dd>
+            </div>
+            <div>
+              <dt>Vieta</dt>
+              <dd>TBA</dd>
+            </div>
+            <div>
+              <dt>Bilietai</dt>
+              <dd>TBA</dd>
+            </div>
+            <div>
+              <dt>Kaina</dt>
+              <dd>TBA</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="section-card" aria-labelledby="facilitators-lt">
+          <h2 id="facilitators-lt">Pagrindiniai lektoriai</h2>
+          <ul class="facilitators">
+            <li>Daniel</li>
+          </ul>
+          <a class="cta-button" href="register.html?lang=lt">Rezervuoti vietą</a>
+        </section>
+      </article>
+
+      <article class="lang-panel" data-lang="es" lang="es" hidden>
+        <section class="hero section-card">
+          <p class="eyebrow">Taller en Valencia</p>
+          <h1>Explorando los fundamentos de la síntesis de sonido</h1>
+          <p class="subtitle">Un taller creativo y práctico con Geeky Punks</p>
+          <p class="hero-meta" aria-label="Resumen del taller">Fecha: TBA · Lugar: Valencia · Precio: TBA</p>
+          <a class="cta-button" href="register.html?lang=es">Reservar plaza</a>
+        </section>
+
+        <section class="section-card" aria-labelledby="how-it-works-es">
+          <h2 id="how-it-works-es">Cómo funciona</h2>
+          <p>El taller se divide en dos partes prácticas:</p>
+          <ul>
+            <li>
+              <strong>Parte 1:</strong> Construir bases de síntesis a través de escucha y ejemplos de patch
+              (osciladores, filtros, envolventes y flujo de señal).
+            </li>
+            <li>
+              <strong>Parte 2:</strong> Aplicar los conceptos en sesiones guiadas de diseño sonoro y crear tus
+              propias texturas, leads y bajos.
+            </li>
+          </ul>
+        </section>
+
+        <section class="section-card" aria-labelledby="outcomes-es">
+          <h2 id="outcomes-es">Qué te llevas</h2>
+          <ul>
+            <li>Una comprensión práctica de los conceptos clave de la síntesis de sonido.</li>
+            <li>Un flujo de trabajo repetible para crear sonidos desde cero.</li>
+            <li>Confianza creativa para seguir explorando con tu propio equipo.</li>
+          </ul>
+        </section>
+
+        <section class="section-card" aria-labelledby="about-es">
+          <h2 id="about-es">Sobre Geeky Punks</h2>
+          <p>
+            Geeky Punks es una plataforma educativa creativa centrada en tecnología musical, síntesis y
+            prácticas modernas de sonido.
+          </p>
+          <p>Lo que enseñamos:</p>
+          <ul>
+            <li>Síntesis de sonido y diseño de patches.</li>
+            <li>Flujo de trabajo creativo con instrumentos hardware y software.</li>
+            <li>Técnicas prácticas para desarrollar una identidad sonora propia.</li>
+          </ul>
+        </section>
+
+        <section class="section-card" aria-labelledby="book-es">
+          <h2 id="book-es">También en proceso</h2>
+          <p>
+            Libro en preparación: <em>Exploring Sound Synthesis Fundamentals</em>.
+          </p>
+        </section>
+
+        <section class="section-card" aria-labelledby="support-es">
+          <h2 id="support-es">Con el apoyo de Erica Synths</h2>
+          <p>
+            Este taller cuenta con el apoyo de
+            <a href="https://www.ericasynths.lv/" target="_blank" rel="noopener">Erica Synths</a>.
+          </p>
+        </section>
+
+        <section class="section-card" aria-labelledby="details-es">
+          <h2 id="details-es">Detalles del taller en Valencia</h2>
+          <dl class="details-grid">
+            <div>
+              <dt>Fecha</dt>
+              <dd>TBA</dd>
+            </div>
+            <div>
+              <dt>Hora</dt>
+              <dd>TBA</dd>
+            </div>
+            <div>
+              <dt>Lugar</dt>
+              <dd>TBA</dd>
+            </div>
+            <div>
+              <dt>Entradas</dt>
+              <dd>TBA</dd>
+            </div>
+            <div>
+              <dt>Precio</dt>
+              <dd>TBA</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="section-card" aria-labelledby="facilitators-es">
+          <h2 id="facilitators-es">Facilitadores principales</h2>
+          <ul class="facilitators">
+            <li>Daniel</li>
+          </ul>
+          <a class="cta-button" href="register.html?lang=es">Reservar plaza</a>
+        </section>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p class="footer-label">Stay connected:</p>
+      <a href="https://instagram.com/placeholder" target="_blank" rel="noopener">Instagram</a>
+      <a href="mailto:leon@geekypunks.com">leon@geekypunks.com</a>
+    </footer>
+  </body>
+</html>
